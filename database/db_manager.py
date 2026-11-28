@@ -3,11 +3,11 @@ from classes.word import Word
 
 class DBManager:
     def __init__(self):
-        self._db_name = "wordRepo.db"
+        self.__db_name = "wordRepo.db"
 
     def create_db(self):
 
-        with sqlite3.connect(self._db_name) as conn:
+        with sqlite3.connect(self.__db_name) as conn:
             c = conn.cursor()
 
             c.execute(
@@ -29,7 +29,7 @@ class DBManager:
         query = """
                 INSERT INTO words (term, definition, context_sentence, source_type, source_title, source_location) VALUES (?, ?, ?, ?, ?, ?)
                 """
-        with sqlite3.connect(self._db_name) as conn:
+        with sqlite3.connect(self.__db_name) as conn:
             c = conn.cursor()
 
             c.execute(query, (word.term, word.definition, word.context_sentence, word.source_type, word.source_title, word.source_location))
@@ -40,7 +40,7 @@ class DBManager:
                 DELETE FROM words WHERE id={id};
                 """
 
-        with sqlite3.connect(self._db_name) as conn:
+        with sqlite3.connect(self.__db_name) as conn:
             c = conn.cursor()
             c.execute(query)
 
@@ -51,7 +51,7 @@ class DBManager:
                 DELETE FROM words WHERE term == '{term.lower()}';
                 """
 
-        with sqlite3.connect(self._db_name) as conn:
+        with sqlite3.connect(self.__db_name) as conn:
             c = conn.cursor()
             c.execute(query)
 
@@ -62,7 +62,7 @@ class DBManager:
         query = f"""
                 SELECT * FROM words WHERE id = {id}
                 """
-        with sqlite3.connect(self._db_name) as conn:
+        with sqlite3.connect(self.__db_name) as conn:
             c = conn.cursor()
             c.execute(query)
 
@@ -74,7 +74,7 @@ class DBManager:
         query = f"""
                 SELECT * FROM words WHERE term = "{term}"
                 """
-        with sqlite3.connect(self._db_name) as conn:
+        with sqlite3.connect(self.__db_name) as conn:
             c = conn.cursor()
             c.execute(query)
 
@@ -100,7 +100,7 @@ class DBManager:
                 SELECT * from words ORDER BY term;
                 """
 
-        with sqlite3.connect(self._db_name) as conn:
+        with sqlite3.connect(self.__db_name) as conn:
             c = conn.cursor()
             c.execute(query)
             word_data = c.fetchall()
@@ -112,7 +112,7 @@ class DBManager:
                 SELECT * from words ORDER BY source_type;
                 """
 
-        with sqlite3.connect(self._db_name) as conn:
+        with sqlite3.connect(self.__db_name) as conn:
             c = conn.cursor()
             c.execute(query)
             word_data = c.fetchall()
@@ -136,7 +136,7 @@ class DBManager:
                 SELECT * from words ORDER BY created_at;
                 """
 
-        with sqlite3.connect(self._db_name) as conn:
+        with sqlite3.connect(self.__db_name) as conn:
             c = conn.cursor()
             c.execute(query)
             word_data = c.fetchall()
