@@ -3,6 +3,7 @@ from gui.display import Display
 from gui.input import Input
 from gui.search_bar import SearchBar
 from gui.filter import Filter
+from database.db_manager import DBManager
 
 class Application(tk.Tk):
     def __init__(self):
