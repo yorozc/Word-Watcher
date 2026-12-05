@@ -86,7 +86,7 @@ class DBManager:
         query = """
                 SELECT * FROM words;
                 """
-        with sqlite3.connect(self._db_name) as conn:
+        with sqlite3.connect(self.__db_name) as conn:
             c = conn.cursor()
             c.execute(query)
             word_data = c.fetchall()

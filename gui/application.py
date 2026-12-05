@@ -20,11 +20,12 @@ class Application(tk.Tk):
         self.rowconfigure(0, weight=1)
         self.rowconfigure(1, weight=1)
         self.rowconfigure(99, weight=10)
-        self.columnconfigure(0, weight=1)
+        self.columnconfigure(0, weight=2)
         self.columnconfigure(1, weight=1)
         self.columnconfigure(2, weight=1)
+        self.columnconfigure(3, weight=2)
 
-        # WIDGET INSTANCES
+        # WIDGET INSTANCESi
         self.search_bar = SearchBar(self)
         self.filter = Filter(self)
 
@@ -36,6 +37,9 @@ class Application(tk.Tk):
         # search bar & filter dropdown next to each other
         self.search_bar.grid(row=1, column=1, sticky='ew')
         self.filter.grid(row=1, column=2, sticky="w")
+
+        self.display.render_words()
+        self.display.grid(row=2, column=1, columnspan=2, sticky="w")
 
     # receive from input's callback (on_submit)
     def receive_input(self):
