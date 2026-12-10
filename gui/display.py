@@ -1,6 +1,5 @@
 from tkinter import ttk
 import tkinter as tk
-from gui.word_card import WordCard
 from classes.word import Word
 
 # display is parent frame
@@ -36,14 +35,8 @@ class Display(ttk.Frame):
     
         self.words_table.grid(row=0, column=0, sticky="nsew")
 
-        # inserting values into treeview
+
+    def render_words(self):
+      # inserting values into treeview
         for word in self.words:
-            self.words_table.insert(parent='', index=tk.END, values=(word.term, word.definition, word.context_sentence, word.source_type, word.source_title))
-
-    # def render_words(self):
-    #     prac_word = self.words[0]
-
-    #     print(prac_word)
-    #     word_lbl = tk.Label(self, text=prac_word[0])
-
-    #     word_lbl.grid(row=0, column=0)
+            self.words_table.insert(parent='', index=tk.END, values=(word.term, word.definition, word.context_sentence, word.source_type, word.source_title)) 

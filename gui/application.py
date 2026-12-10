@@ -26,7 +26,10 @@ class Application(tk.Tk):
         # WIDGET INSTANCES
         WIDGET_PADDING_X = 20
         self.search_bar = SearchBar(self)
-        self.filter = Filter(self)
+
+        # filter
+        self.filter = Filter(self, on_filter=self.handle_filter)
+        self.filter.return_option()
 
         self.display = Display(self, words, on_search=self.handle_search, on_filter_change=self.handle_filter, on_delete=self.handle_delete)
 
@@ -38,7 +41,10 @@ class Application(tk.Tk):
         self.filter.grid(row=0, column=1, sticky="e", padx=(0, WIDGET_PADDING_X))
 
         # self.display.render_words()
-        self.display.grid(row=1, column=0, columnspan=2, sticky='nsew', padx=WIDGET_PADDING_X)
+        self.display.grid(row=1, column=0, columnspan=2, sticky='nsew', padx=WIDGET_PADDING_X, pady=(0, 20))
+
+        # default state
+        self.display.render_words()
 
     # receive from input's callback (on_submit)
     def receive_input(self):
@@ -48,8 +54,8 @@ class Application(tk.Tk):
     def handle_search(self, keyword: str):
         pass
 
-    def handle_filter(self, filter: str):
-        pass
+    def handle_filter(self, filter_val: str):
+        print(filter_val)
 
     def handle_delete(self, term: str):
         pass
