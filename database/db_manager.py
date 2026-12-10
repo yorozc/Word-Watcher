@@ -93,13 +93,7 @@ class DBManager:
 
         # work with word object to have validation
         # when getting from db
-        valid_word_data: list[Word] = []
-
-        for entry in word_db:
-            res_word = Word(entry[1], entry[2], entry[3], entry[4], entry[5], entry[6])
-            valid_word_data.append(res_word)
-
-        return valid_word_data
+        return self.validate_ouput(word_db)
 
     # sorting queries
 
@@ -132,7 +126,7 @@ class DBManager:
                 SELECT * from words ORDER BY source_title;
                 """
 
-        with sqlite3.connect(self._db_name) as conn:
+        with sqlite3.connect(self.__db_name) as conn:
             c = conn.cursor()
             c.execute(query)
             word_data = c.fetchall()
@@ -150,5 +144,14 @@ class DBManager:
             word_data = c.fetchall()
 
         return word_data
+
+    def validate_ouput(self, word_db: list) -> list[Word]:
+        valid_word_data: list[Word] = []
+
+        for entry in word_db:
+            res_word = Word(entry[1], entry[2], entry[3], entry[4], entry[5], entry[6])
+            valid_word_data.append(res_word)
+
+        return valid_word_data
 
 

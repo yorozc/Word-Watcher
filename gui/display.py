@@ -31,7 +31,7 @@ class Display(ttk.Frame):
         self.words_table.grid(row=0, column=0, sticky="nsew")
 
 
-    def render_words(self, words=None):
+    def render_words(self, words):
       # inserting values into treeview
         for word in words:
             self.words_table.insert(parent='', index=tk.END, values=(word.term, word.definition, word.context_sentence, word.source_type, word.source_title)) 

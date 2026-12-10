@@ -54,7 +54,14 @@ class Application(tk.Tk):
         pass
 
     def handle_filter(self, filter_val: str):
-        print(filter_val)
+        match filter_val:
+            case "Title":
+                pass
+            
+        if filter_val == "Title":
+            words_title = self.db_m.sort_by_title()
+            print(words_title)
+            self.display.render_words(words_title)
 
     def handle_delete(self, term: str):
         pass
