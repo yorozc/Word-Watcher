@@ -40,28 +40,6 @@ class Display(ttk.Frame):
         for word in self.words:
             self.words_table.insert(parent='', index=tk.END, values=(word.term, word.definition, word.context_sentence, word.source_type, word.source_title))
 
-        # canvas to display frame that holds cards (parent of card_container frame)
-        # self.word_card_holder = tk.Canvas(self, bg="white")
-
-        # #frame that holds individual cards (parent of WordCard)
-        # self.card_container = tk.Frame(self.word_card_holder, bg="white")
-        # self.card_container.columnconfigure(0, weight=1)
-        # self.card_container.rowconfigure(0, weight=1)
-
-        # self.word_card_holder.create_window(0, 0, window=self.card_container, anchor="nw")
-
-        # self.word_card1 = WordCard(self.card_container)
-        # self.word_card2 = WordCard(self.card_container)
-        # self.word_card3 = WordCard(self.card_container)
-        # self.word_card4 = WordCard(self.card_container) 
-
-        # =====WIDGET PLACING=====
-        # self.word_card_holder.grid(row=0, column=0, sticky="nsew")
-        # self.word_card1.grid(row=0, column=0, sticky="ew")
-        # self.word_card2.grid(row=1, column=0)
-        # self.word_card3.grid(row=2, column=0)
-        # self.word_card4.grid(row=3, column=0)
-
     # def render_words(self):
     #     prac_word = self.words[0]
 
