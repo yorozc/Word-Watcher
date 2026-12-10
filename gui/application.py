@@ -17,15 +17,14 @@ class Application(tk.Tk):
         self.title("Word-Watcher")
 
         # configure rows and columns
-        self.rowconfigure(0, weight=0)
-        self.rowconfigure(1, weight=0)
-        self.rowconfigure(2, weight=1)
+        self.rowconfigure(0, weight=1)
+        self.rowconfigure(1, weight=1)
         self.columnconfigure(0, weight=2)
         self.columnconfigure(1, weight=1)
         self.columnconfigure(2, weight=1)
         self.columnconfigure(3, weight=2)
 
-        # WIDGET INSTANCESi
+        # WIDGET INSTANCES
         self.search_bar = SearchBar(self)
         self.filter = Filter(self)
 
@@ -35,11 +34,11 @@ class Application(tk.Tk):
 
         # PLACING FRAMES ON ROOT
         # search bar & filter dropdown next to each other
-        self.search_bar.grid(row=1, column=1, sticky='ew', pady=10)
-        self.filter.grid(row=1, column=2, sticky="e", pady=10)
+        self.search_bar.grid(row=0, column=1, sticky='ew')
+        self.filter.grid(row=0, column=2, sticky="ew")
 
         # self.display.render_words()
-        self.display.grid(row=2, column=1, columnspan=2, sticky="nsew", pady=(10, 20))
+        self.display.grid(row=1, column=1, columnspan=2)
 
     # receive from input's callback (on_submit)
     def receive_input(self):

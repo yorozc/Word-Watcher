@@ -82,16 +82,24 @@ class DBManager:
 
         return word_data
 
-    def get_all_words(self) -> list:
+    def get_all_words(self) -> list[Word]:
         query = """
                 SELECT * FROM words;
                 """
         with sqlite3.connect(self.__db_name) as conn:
             c = conn.cursor()
             c.execute(query)
-            word_data = c.fetchall()
+            word_db = c.fetchall()
 
-        return word_data
+        # work with word object to have validation
+        # when getting from db
+        valid_word_data: list[Word] = []
+
+        for entry in word_db:
+            res_word = Word(entry[1], entry[2], entry[3], entry[4], entry[5], entry[6])
+            valid_word_data.append(res_word)
+
+        return valid_word_data
 
     # sorting queries
 
