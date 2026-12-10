@@ -7,16 +7,11 @@ from classes.word import Word
 # word-card contains child widgets to display information in word-card
 
 class Display(ttk.Frame):
-    def __init__(self, parent, words: list[Word], on_search: function, on_filter_change: function, on_delete: function):
+    def __init__(self, parent):
         super().__init__(parent)
         self.rowconfigure(0, weight=1)
         self.columnconfigure(0, weight=1)
         ttk.Style().theme_use('clam')
-
-        self.words = words
-        self.on_search = on_search
-        self.on_filter_change = on_filter_change
-        self.on_delete = on_delete
 
         # treeview testing
         self.words_table = ttk.Treeview(self, columns=('term', 'definition', 'context_sentence', 'source_type', 'source_title'), show='headings')
@@ -36,7 +31,7 @@ class Display(ttk.Frame):
         self.words_table.grid(row=0, column=0, sticky="nsew")
 
 
-    def render_words(self):
+    def render_words(self, words=None):
       # inserting values into treeview
-        for word in self.words:
+        for word in words:
             self.words_table.insert(parent='', index=tk.END, values=(word.term, word.definition, word.context_sentence, word.source_type, word.source_title)) 

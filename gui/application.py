@@ -29,9 +29,8 @@ class Application(tk.Tk):
 
         # filter
         self.filter = Filter(self, on_filter=self.handle_filter)
-        self.filter.return_option()
 
-        self.display = Display(self, words, on_search=self.handle_search, on_filter_change=self.handle_filter, on_delete=self.handle_delete)
+        self.display = Display(self)
 
         self.input = Input(self, on_submit=self.receive_input)
 
@@ -44,7 +43,7 @@ class Application(tk.Tk):
         self.display.grid(row=1, column=0, columnspan=2, sticky='nsew', padx=WIDGET_PADDING_X, pady=(0, 20))
 
         # default state
-        self.display.render_words()
+        self.display.render_words(words)
 
     # receive from input's callback (on_submit)
     def receive_input(self):
