@@ -12,19 +12,19 @@ class Application(tk.Tk):
         self.db_m = DBManager()
         words = self.db_m.get_all_words()
 
-        self.geometry("900x500")
-        self.resizable(False, False)
+        self.geometry("1200x600")
+        self.resizable(True, True)
         self.title("Word-Watcher")
 
         # configure rows and columns
-        self.rowconfigure(0, weight=1)
+        self.rowconfigure(0, weight=0)
         self.rowconfigure(1, weight=1)
-        self.columnconfigure(0, weight=2)
+        self.columnconfigure(0, weight=1)
         self.columnconfigure(1, weight=1)
-        self.columnconfigure(2, weight=1)
-        self.columnconfigure(3, weight=2)
+
 
         # WIDGET INSTANCES
+        WIDGET_PADDING_X = 20
         self.search_bar = SearchBar(self)
         self.filter = Filter(self)
 
@@ -34,11 +34,11 @@ class Application(tk.Tk):
 
         # PLACING FRAMES ON ROOT
         # search bar & filter dropdown next to each other
-        self.search_bar.grid(row=0, column=1, sticky='ew')
-        self.filter.grid(row=0, column=2, sticky="ew")
+        self.search_bar.grid(row=0, column=0, sticky='w', padx=(WIDGET_PADDING_X, 0))
+        self.filter.grid(row=0, column=1, sticky="e", padx=(0, WIDGET_PADDING_X))
 
         # self.display.render_words()
-        self.display.grid(row=1, column=1, columnspan=2)
+        self.display.grid(row=1, column=0, columnspan=2, sticky='nsew', padx=WIDGET_PADDING_X)
 
     # receive from input's callback (on_submit)
     def receive_input(self):

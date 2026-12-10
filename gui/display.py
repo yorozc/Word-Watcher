@@ -34,7 +34,7 @@ class Display(ttk.Frame):
         self.words_table.column('source_type', width=110, stretch=False)
         self.words_table.column('source_title', width=190, stretch=True) 
     
-        self.words_table.grid(row=0, column=0)
+        self.words_table.grid(row=0, column=0, sticky="nsew")
 
         # inserting values into treeview
         for word in self.words:
