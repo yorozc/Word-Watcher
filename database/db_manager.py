@@ -99,7 +99,7 @@ class DBManager:
 
     def sort_by_alphabet(self):
         query = f"""
-                SELECT * from words ORDER BY term;
+                SELECT * from words ORDER BY term COLLATE NOCASE;
                 """
 
         with sqlite3.connect(self.__db_name) as conn:
@@ -107,11 +107,11 @@ class DBManager:
             c.execute(query)
             word_data = c.fetchall()
 
-        return word_data
+        return self.validate_ouput(word_data)
 
     def sort_by_type(self):
         query = f"""
-                SELECT * from words ORDER BY source_type;
+                SELECT * from words ORDER BY source_type, term COLLATE NOCASE;
                 """
 
         with sqlite3.connect(self.__db_name) as conn:
@@ -119,11 +119,11 @@ class DBManager:
             c.execute(query)
             word_data = c.fetchall()
 
-        return word_data
+        return self.validate_ouput(word_data)
 
     def sort_by_title(self):
         query = f"""
-                SELECT * from words ORDER BY source_title;
+                SELECT * from words ORDER BY source_title COLLATE NOCASE;
                 """
 
         with sqlite3.connect(self.__db_name) as conn:
@@ -131,7 +131,7 @@ class DBManager:
             c.execute(query)
             word_data = c.fetchall()
 
-        return word_data
+        return self.validate_ouput(word_data)
 
     def sort_by_date(self):
         query = f"""
@@ -143,15 +143,17 @@ class DBManager:
             c.execute(query)
             word_data = c.fetchall()
 
-        return word_data
+        return self.validate_ouput(word_data)
 
     def validate_ouput(self, word_db: list) -> list[Word]:
         valid_word_data: list[Word] = []
 
         for entry in word_db:
+            print(entry)
+            
             res_word = Word(entry[1], entry[2], entry[3], entry[4], entry[5], entry[6])
             valid_word_data.append(res_word)
-
+        print("="*20)
         return valid_word_data
 
 

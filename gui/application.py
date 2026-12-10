@@ -55,13 +55,27 @@ class Application(tk.Tk):
 
     def handle_filter(self, filter_val: str):
         match filter_val:
+            case "Alphabet":
+                words_alpha = self.db_m.sort_by_alphabet()
+                self.display.render_words(words_alpha)
+
+            case "Type":
+                words_type = self.db_m.sort_by_type()
+                self.display.render_words(words_type) 
+
             case "Title":
-                pass
+                words_title = self.db_m.sort_by_title()
+                self.display.render_words(words_title)
+
+            case "Date":
+                words_date = self.db_m.sort_by_date()
+                self.display.render_words(words_date)
+
+                
+
             
-        if filter_val == "Title":
-            words_title = self.db_m.sort_by_title()
-            print(words_title)
-            self.display.render_words(words_title)
+
+            
 
     def handle_delete(self, term: str):
         pass
