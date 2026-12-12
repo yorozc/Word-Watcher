@@ -11,15 +11,15 @@ class Application(tk.Tk):
         self.db_m = DBManager()
         self.words = self.db_m.sort_by_date()
 
-        self.geometry("1200x600")
+        self.geometry("1250x600")
         self.resizable(True, True)
-        self.title("Word-Watcher")
+        self.title("Word Watcher")
 
         # configure rows and columns
         self.rowconfigure(0, weight=0)
         self.rowconfigure(1, weight=1)
-        self.columnconfigure(0, weight=1)
-        self.columnconfigure(1, weight=1)
+        self.columnconfigure(0, weight=2)
+        self.columnconfigure(1, weight=2)
         self.columnconfigure(2, weight=1) # add word form
 
 
@@ -34,17 +34,18 @@ class Application(tk.Tk):
 
         self.add_form = Form(self, on_submit=self.receive_input)
 
-
         # PLACING FRAMES ON ROOT
         # search bar & filter dropdown next to each other
-        self.search_bar.grid(row=0, column=0, sticky='w', padx=(WIDGET_PADDING_X, 0), pady=20)
-        self.filter.grid(row=0, column=1, sticky="e", padx=(0, WIDGET_PADDING_X), pady=20)
+        self.search_bar.grid(row=0, column=0, sticky='nw', padx=(WIDGET_PADDING_X, 0), pady=10)
+        self.filter.grid(row=0, column=1, sticky="ne", padx=0, pady=10)
 
         # self.display.render_words()
-        self.display.grid(row=1, column=0, columnspan=2, sticky='nsew', padx=WIDGET_PADDING_X, pady=(0, 20))
+        self.display.grid(row=1, column=0, columnspan=2, sticky='nsew', padx=(WIDGET_PADDING_X,0), pady=(0, 10))
 
         # default state
         self.display.render_words(words=self.words)
+
+        self.add_form.grid(row=0, column=2, rowspan=2, sticky='nw', padx=10,pady=10)
 
     # receive from add_forms's callback (on_submit)
     def receive_input(self):
