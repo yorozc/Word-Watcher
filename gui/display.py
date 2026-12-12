@@ -30,9 +30,13 @@ class Display(ttk.Frame):
     
         self.words_table.grid(row=0, column=0, sticky="nsew")
 
-    def render_words(self, words):
+    def render_words(self, words: list[Word] = None, word: Word = None):
         # clear table
         self.words_table.delete(*self.words_table.get_children())
-        # inserting values into treeview
-        for word in words:
+        if words != None:
+            # inserting values into treeview
+            for word in words:
+                self.words_table.insert(parent='', index=tk.END, values=(word.term, word.definition, word.context_sentence, word.source_type, word.source_title)) 
+
+        elif word != None:
             self.words_table.insert(parent='', index=tk.END, values=(word.term, word.definition, word.context_sentence, word.source_type, word.source_title)) 

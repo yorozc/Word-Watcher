@@ -80,7 +80,7 @@ class DBManager:
 
             word_data = c.fetchone()
 
-        return word_data
+        return self.validate_ouput(word=word_data)
 
     def get_all_words(self) -> list[Word]:
         query = """
@@ -93,11 +93,11 @@ class DBManager:
 
         # work with word object to have validation
         # when getting from db
-        return self.validate_ouput(word_db)
+        return self.validate_ouput(word_list=word_db)
 
     # sorting queries
 
-    def sort_by_alphabet(self):
+    def sort_by_alphabet(self) -> list:
         query = f"""
                 SELECT * from words ORDER BY term COLLATE NOCASE;
                 """
@@ -107,9 +107,9 @@ class DBManager:
             c.execute(query)
             word_data = c.fetchall()
 
-        return self.validate_ouput(word_data)
+        return self.validate_ouput(word_list=word_data)
 
-    def sort_by_type(self):
+    def sort_by_type(self) -> list:
         query = f"""
                 SELECT * from words ORDER BY source_type, term COLLATE NOCASE;
                 """
@@ -119,9 +119,9 @@ class DBManager:
             c.execute(query)
             word_data = c.fetchall()
 
-        return self.validate_ouput(word_data)
+        return self.validate_ouput(word_list=word_data)
 
-    def sort_by_title(self):
+    def sort_by_title(self) -> list:
         query = f"""
                 SELECT * from words ORDER BY source_title COLLATE NOCASE;
                 """
@@ -131,9 +131,9 @@ class DBManager:
             c.execute(query)
             word_data = c.fetchall()
 
-        return self.validate_ouput(word_data)
+        return self.validate_ouput(word_list=word_data)
 
-    def sort_by_date(self):
+    def sort_by_date(self) -> list:
         query = f"""
                 SELECT * from words ORDER BY created_at;
                 """
@@ -145,15 +145,25 @@ class DBManager:
 
         return self.validate_ouput(word_data)
 
-    def validate_ouput(self, word_db: list) -> list[Word]:
-        valid_word_data: list[Word] = []
+    def validate_ouput(self, word_list: list = None, word: Word = None) -> list[Word] | Word:
+        if word_list != None:
+            valid_word_data: list[Word] = []
 
-        for entry in word_db:
-            print(entry)
-            
-            res_word = Word(entry[1], entry[2], entry[3], entry[4], entry[5], entry[6])
-            valid_word_data.append(res_word)
-        print("="*20)
-        return valid_word_data
+            for entry in word_list:
+                print(entry)
+                
+                res_word = Word(entry[1], entry[2], entry[3], entry[4], entry[5], entry[6])
+                valid_word_data.append(res_word)
+
+            print("="*20)
+            return valid_word_data
+
+        elif word != None:
+            res_word = Word(word[1], word[2], word[3], word[4], word[5], word[6])
+            print(res_word)
+            print("="*20)
+            return res_word
+
+
 
 

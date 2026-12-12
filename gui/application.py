@@ -5,12 +5,11 @@ from gui.search_bar import SearchBar
 from gui.filter import Filter
 from database.db_manager import DBManager
 
-
 class Application(tk.Tk):
     def __init__(self):
         super().__init__()
         self.db_m = DBManager()
-        words = self.db_m.get_all_words()
+        self.words = self.db_m.sort_by_date()
 
         self.geometry("1200x600")
         self.resizable(True, True)
@@ -25,7 +24,7 @@ class Application(tk.Tk):
 
         # WIDGET INSTANCES
         WIDGET_PADDING_X = 20
-        self.search_bar = SearchBar(self)
+        self.search_bar = SearchBar(self, on_search=self.handle_search)
 
         # filter
         self.filter = Filter(self, on_filter=self.handle_filter)
@@ -36,22 +35,32 @@ class Application(tk.Tk):
 
         # PLACING FRAMES ON ROOT
         # search bar & filter dropdown next to each other
-        self.search_bar.grid(row=0, column=0, sticky='w', padx=(WIDGET_PADDING_X, 0))
-        self.filter.grid(row=0, column=1, sticky="e", padx=(0, WIDGET_PADDING_X))
+        self.search_bar.grid(row=0, column=0, sticky='w', padx=(WIDGET_PADDING_X, 0), pady=20)
+        self.filter.grid(row=0, column=1, sticky="e", padx=(0, WIDGET_PADDING_X), pady=20)
 
         # self.display.render_words()
         self.display.grid(row=1, column=0, columnspan=2, sticky='nsew', padx=WIDGET_PADDING_X, pady=(0, 20))
 
         # default state
-        self.display.render_words(words)
+        self.display.render_words(words=self.words)
 
     # receive from input's callback (on_submit)
     def receive_input(self):
         pass
 
     # DISPLAY methods
-    def handle_search(self, keyword: str):
-        pass
+
+    # receive returned word from on_search callback
+    # TODO: check if word exists in db or not
+    def handle_search(self, keyword: str | None):
+        keyword = keyword.strip()
+        if isinstance(keyword, str) and keyword != "":
+            word_data = self.db_m.get_word_name(keyword)
+            if word_data:
+                self.display.render_words(word=word_data)
+                return
+
+        self.display.render_words(words=self.db_m.sort_by_date())
 
     def handle_filter(self, filter_val: str):
         match filter_val:
@@ -71,11 +80,8 @@ class Application(tk.Tk):
                 words_date = self.db_m.sort_by_date()
                 self.display.render_words(words_date)
 
-                
-
-            
-
-            
+            case _:
+                raise Exception("Invalid option")
 
     def handle_delete(self, term: str):
         pass
