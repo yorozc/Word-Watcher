@@ -1,8 +1,8 @@
 import tkinter as tk 
 from gui.display import Display
-from gui.input import Input
 from gui.search_bar import SearchBar
 from gui.filter import Filter
+from gui.add_form import Form
 from database.db_manager import DBManager
 
 class Application(tk.Tk):
@@ -20,6 +20,7 @@ class Application(tk.Tk):
         self.rowconfigure(1, weight=1)
         self.columnconfigure(0, weight=1)
         self.columnconfigure(1, weight=1)
+        self.columnconfigure(2, weight=1) # add word form
 
 
         # WIDGET INSTANCES
@@ -31,7 +32,8 @@ class Application(tk.Tk):
 
         self.display = Display(self)
 
-        self.input = Input(self, on_submit=self.receive_input)
+        self.add_form = Form(self, on_submit=self.receive_input)
+
 
         # PLACING FRAMES ON ROOT
         # search bar & filter dropdown next to each other
@@ -44,7 +46,7 @@ class Application(tk.Tk):
         # default state
         self.display.render_words(words=self.words)
 
-    # receive from input's callback (on_submit)
+    # receive from add_forms's callback (on_submit)
     def receive_input(self):
         pass
 
@@ -59,6 +61,9 @@ class Application(tk.Tk):
             if word_data:
                 self.display.render_words(word=word_data)
                 return
+            else:
+                # display word does not exist here
+                pass
 
         self.display.render_words(words=self.db_m.sort_by_date())
 

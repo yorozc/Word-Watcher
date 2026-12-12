@@ -1,6 +1,7 @@
 import tkinter as tk
+from tkinter import ttk
 
-class SearchBar(tk.Frame):
+class SearchBar(ttk.Frame):
     def __init__(self, parent, on_search: function):
         super().__init__(parent)
         self.on_search = on_search
