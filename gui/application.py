@@ -30,7 +30,7 @@ class Application(tk.Tk):
         # filter
         self.filter = Filter(self, on_filter=self.handle_filter)
 
-        self.display = Display(self)
+        self.display = Display(self, on_delete=self.handle_delete)
 
         self.add_form = Form(self, on_submit=self.receive_input)
 
@@ -49,6 +49,7 @@ class Application(tk.Tk):
 
     # receive from add_forms's callback (on_submit)
     def receive_input(self, vals: dict):
+        # TODO: add pop up menu showcasing error if any entry is missing
         self.db_m.add_word(vals)
         self.display.render_words(words=self.db_m.sort_by_date())
 
@@ -91,5 +92,6 @@ class Application(tk.Tk):
                 raise Exception("Invalid option")
 
     def handle_delete(self, term: str):
-        pass
+        self.db_m.del_word_name(term)
+        self.display.render_words(self.db_m.sort_by_date())
 
