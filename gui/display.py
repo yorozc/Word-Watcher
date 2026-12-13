@@ -31,6 +31,14 @@ class Display(ttk.Frame):
     
         self.words_table.grid(row=0, column=0, sticky="nsew")
 
+        y_scroll = ttk.Scrollbar(self, orient="vertical", command=self.words_table.yview)
+        y_scroll.grid(row=0, column=1, sticky="ns")
+
+        x_scroll = ttk.Scrollbar(self, orient="horizontal", command=self.words_table.xview)
+        x_scroll.grid(row=1, column=0, sticky="ew")
+
+        self.words_table.configure(yscrollcommand=y_scroll.set, xscrollcommand=x_scroll.set)
+
         # Delete and Editing using tree and mouse clicks
         self.context_menu = tk.Menu(self.words_table, tearoff=0)
         self.context_menu.add_command(label="Delete", command=self.delete_word)
