@@ -10,6 +10,8 @@ class Display(ttk.Frame):
     def __init__(self, parent, on_delete):
         super().__init__(parent)
         self.on_delete = on_delete
+        self._cell_viewer: tk.Entry | None = None
+        
         self.rowconfigure(0, weight=1)
         self.columnconfigure(0, weight=1)
         ttk.Style().theme_use('clam')
@@ -38,6 +40,10 @@ class Display(ttk.Frame):
         x_scroll.grid(row=1, column=0, sticky="ew")
 
         self.words_table.configure(yscrollcommand=y_scroll.set, xscrollcommand=x_scroll.set)
+
+        # click specific cell to scroll with arrow keys
+        self.words_table.bind("<ButtonRelease-1>", self.open_cell_viewer)
+        self.words_table.bind("<Configure>", lambda _e: self.close_cell_viewer())
 
         # Delete and Editing using tree and mouse clicks
         self.context_menu = tk.Menu(self.words_table, tearoff=0)
@@ -84,3 +90,57 @@ class Display(ttk.Frame):
 
     def edit_word(self):
         pass
+
+    def open_cell_viewer(self, event):
+        self.close_cell_viewer()
+
+        row_id = self.words_table.identify_row(event.y)
+        col_id = self.words_table.identify_column(event.x)
+        if not row_id or not col_id or col_id == "#0":
+            return
+
+        bbox = self.words_table.bbox(row_id, col_id)
+        if not bbox:
+            return
+
+        col_index = int(col_id.lstrip("#")) - 1
+        values = self.words_table.item(row_id, "values")
+        if not values or col_index >= len(values):
+            return
+
+        x, y, width, height = bbox
+        cell_text = str(values[col_index])
+
+        entry = tk.Entry(
+            self.words_table,
+            relief="flat",
+            borderwidth=0,
+            highlightthickness=1,
+            highlightbackground="#3B82F6",
+            highlightcolor="#3B82F6",
+            insertwidth=2,
+        )
+        entry.insert(0, cell_text)
+        entry.place(x=x, y=y, width=width, height=height)
+
+        def _block_edits(key_event):
+            allowed_keys = {"Left", "Right", "Up", "Down", "Home", "End", "Shift_L", "Shift_R"}
+            # allow arrow keys and copy
+            if key_event.keysym in allowed_keys:
+                return None
+            if (key_event.state & 0x8 or key_event.state & 0x4) and key_event.keysym.lower() == "c":
+                return None
+            return "break"
+
+        entry.bind("<Key>", _block_edits)
+        entry.bind("<FocusOut>", lambda _e: self.close_cell_viewer())
+        entry.bind("<Escape>", lambda _e: self.close_cell_viewer())
+        entry.bind("<Return>", lambda _e: self.close_cell_viewer())
+
+        self._cell_viewer = entry
+        entry.after_idle(lambda: (entry.focus_force(), entry.icursor(0), entry.xview(0)))
+
+    def close_cell_viewer(self):
+        if self._cell_viewer is not None:
+            self._cell_viewer.destroy()
+            self._cell_viewer = None
