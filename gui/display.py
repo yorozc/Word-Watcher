@@ -47,17 +47,15 @@ class Display(ttk.Frame):
         self.words_table.bind("<Button-2>", self.show_context_menu)
         self.words_table.bind("<Control-Button-1>", self.show_context_menu)
 
-
-        
     def render_words(self, words: list[Word] = None, word: Word = None):
         # clear table
         self.words_table.delete(*self.words_table.get_children())
-        if words != None:
+        if words is not None:
             # inserting values into treeview
             for word in words:
                 self.words_table.insert(parent='', index=tk.END, values=(word.term, word.definition, word.context_sentence, word.source_type, word.source_title)) 
 
-        elif word != None:
+        elif word is not None:
             # inserting singular value
             self.words_table.insert(parent='', index=tk.END, values=(word.term, word.definition, word.context_sentence, word.source_type, word.source_title)) 
 

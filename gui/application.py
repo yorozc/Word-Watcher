@@ -56,7 +56,7 @@ class Application(tk.Tk):
     # DISPLAY methods
 
     # receive returned word from on_search callback
-    # TODO: check if word exists in db or not
+    # TODO: check if word exists in db or not via exception and message box
     def handle_search(self, keyword: str | None):
         keyword = keyword.strip()
         if isinstance(keyword, str) and keyword != "":
