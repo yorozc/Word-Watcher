@@ -57,8 +57,40 @@ class DBManager:
             c = conn.cursor()
             c.execute(query)
 
-    def edit_word(self):
-        pass
+    def edit_word(self, old_word: Word, updated_word: Word) -> None:
+        query = """
+            UPDATE words
+            SET term = ?,
+                definition = ?,
+                context_sentence = ?,
+                source_type = ?,
+                source_title = ?,
+                source_location = ?
+            WHERE id = (
+                SELECT id FROM words
+                WHERE term = ?
+                  AND definition = ?
+                  AND context_sentence = ?
+                LIMIT 1
+            )
+        """
+        with sqlite3.connect(self.__db_name) as conn:
+            c = conn.cursor()
+            c.execute(
+                query,
+                (
+                updated_word.term,
+                updated_word.definition,
+                updated_word.context_sentence,
+                updated_word.source_type,
+                updated_word.source_title,
+                updated_word.source_location,
+                old_word.term,
+                old_word.definition,
+                old_word.context_sentence,
+                ),
+            )
+
 
     def get_word_id(self, id: int):
         query = f"""

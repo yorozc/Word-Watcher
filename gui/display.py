@@ -12,6 +12,7 @@ class Display(ttk.Frame):
         self.on_delete = on_delete
         self.on_edit = on_edit
         self._cell_viewer: tk.Entry | None = None
+        self._words_by_iid: dict[str, Word] = {}
 
         self.rowconfigure(0, weight=1)
         self.columnconfigure(0, weight=1)
@@ -55,16 +56,25 @@ class Display(ttk.Frame):
         self.words_table.bind("<Control-Button-1>", self.show_context_menu)
 
     def render_words(self, words: list[Word] = None, word: Word = None):
-        # clear table
+        self.close_cell_viewer()
         self.words_table.delete(*self.words_table.get_children())
-        if words is not None:
-            # inserting values into treeview
-            for word in words:
-                self.words_table.insert(parent='', index=tk.END, values=(word.term, word.definition, word.context_sentence, word.source_type, word.source_title)) 
+        self._words_by_iid.clear()
 
-        elif word is not None:
-            # inserting singular value
-            self.words_table.insert(parent='', index=tk.END, values=(word.term, word.definition, word.context_sentence, word.source_type, word.source_title)) 
+        items = words if words is not None else ([word] if word is not None else [])
+        for item in items:
+            iid = self.words_table.insert(
+                parent="",
+                index=tk.END,
+                values=(
+                    item.term,
+                    item.definition,
+                    item.context_sentence,
+                    item.source_type,
+                    item.source_title,
+                ),
+            )
+            self._words_by_iid[iid] = item
+
 
     def delete_word(self):
         selected = self.words_table.selection()
@@ -77,7 +87,14 @@ class Display(ttk.Frame):
             self.on_delete(term)
 
     def edit_word(self):
-        pass
+        self.close_cell_viewer()
+        selected = self.words_table.selection()
+        if not selected:
+            return
+
+        word_obj = self._words_by_iid.get(selected[0])
+        if word_obj:
+            self.on_edit(word_obj)
 
     def show_context_menu(self, event):
         row_id = self.words_table.identify_row(event.y)

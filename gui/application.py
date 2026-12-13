@@ -3,7 +3,9 @@ from gui.display import Display
 from gui.search_bar import SearchBar
 from gui.filter import Filter
 from gui.add_form import Form
+from gui.edit_window import EditWindow
 from database.db_manager import DBManager
+from classes.word import Word
 
 class Application(tk.Tk):
     def __init__(self):
@@ -53,8 +55,6 @@ class Application(tk.Tk):
         self.db_m.add_word(vals)
         self.display.render_words(words=self.db_m.sort_by_date())
 
-    # DISPLAY methods
-
     # receive returned word from on_search callback
     # TODO: check if word exists in db or not via exception and message box
     def handle_search(self, keyword: str | None):
@@ -95,6 +95,12 @@ class Application(tk.Tk):
         self.db_m.del_word_name(term)
         self.display.render_words(self.db_m.sort_by_date())
 
-    def handle_edit(self, term: str):
-        pass
+    def handle_edit(self, word: Word):
+        EditWindow(self, word=word, on_save=self.save_edited_word)
+
+    def save_edited_word(self, old_word: Word, updated_word: Word):
+        self.db_m.edit_word(old_word, updated_word)
+        self.words = self.db_m.sort_by_date()
+        self.display.render_words(words=self.words)
+
 
