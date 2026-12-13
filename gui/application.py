@@ -30,7 +30,7 @@ class Application(tk.Tk):
         # filter
         self.filter = Filter(self, on_filter=self.handle_filter)
 
-        self.display = Display(self, on_delete=self.handle_delete)
+        self.display = Display(self, on_delete=self.handle_delete, on_edit=self.handle_edit)
 
         self.add_form = Form(self, on_submit=self.receive_input)
 
@@ -94,4 +94,7 @@ class Application(tk.Tk):
     def handle_delete(self, term: str):
         self.db_m.del_word_name(term)
         self.display.render_words(self.db_m.sort_by_date())
+
+    def handle_edit(self, term: str):
+        pass
 

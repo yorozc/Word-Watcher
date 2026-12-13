@@ -7,11 +7,12 @@ from classes.word import Word
 # word-card contains child widgets to display information in word-card
 
 class Display(ttk.Frame):
-    def __init__(self, parent, on_delete):
+    def __init__(self, parent, on_delete, on_edit):
         super().__init__(parent)
         self.on_delete = on_delete
+        self.on_edit = on_edit
         self._cell_viewer: tk.Entry | None = None
-        
+
         self.rowconfigure(0, weight=1)
         self.columnconfigure(0, weight=1)
         ttk.Style().theme_use('clam')
@@ -65,19 +66,6 @@ class Display(ttk.Frame):
             # inserting singular value
             self.words_table.insert(parent='', index=tk.END, values=(word.term, word.definition, word.context_sentence, word.source_type, word.source_title)) 
 
-    def show_context_menu(self, event):
-        row_id = self.words_table.identify_row(event.y)
-        if not row_id:
-            return
-
-        self.words_table.selection_set(row_id)
-        self.words_table.focus(row_id)
-
-        try:
-            self.context_menu.tk_popup(event.x_root, event.y_root)
-        finally:
-            self.context_menu.grab_release()
-
     def delete_word(self):
         selected = self.words_table.selection()
         if not selected:
@@ -90,6 +78,19 @@ class Display(ttk.Frame):
 
     def edit_word(self):
         pass
+
+    def show_context_menu(self, event):
+        row_id = self.words_table.identify_row(event.y)
+        if not row_id:
+            return
+
+        self.words_table.selection_set(row_id)
+        self.words_table.focus(row_id)
+
+        try:
+            self.context_menu.tk_popup(event.x_root, event.y_root)
+        finally:
+            self.context_menu.grab_release()
 
     def open_cell_viewer(self, event):
         self.close_cell_viewer()
