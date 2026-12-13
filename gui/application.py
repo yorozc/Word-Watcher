@@ -18,8 +18,8 @@ class Application(tk.Tk):
         # configure rows and columns
         self.rowconfigure(0, weight=0)
         self.rowconfigure(1, weight=1)
-        self.columnconfigure(0, weight=2)
-        self.columnconfigure(1, weight=2)
+        self.columnconfigure(0, weight=4)
+        self.columnconfigure(1, weight=4)
         self.columnconfigure(2, weight=1) # add word form
 
 
@@ -61,7 +61,7 @@ class Application(tk.Tk):
         if isinstance(keyword, str) and keyword != "":
             word_data = self.db_m.get_word_name(keyword)
             if word_data:
-                self.display.render_words(word=word_data)
+                self.display.render_words(words=word_data)
                 return
             else:
                 # display word does not exist here

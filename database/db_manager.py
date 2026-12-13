@@ -72,17 +72,17 @@ class DBManager:
 
         return word_data
 
-    def get_word_name(self, term: str):
-        query = f"""
-                SELECT * FROM words WHERE term = "{term}"
+    def get_word_name(self, term: str) -> list[Word]:
+        query = """
+                SELECT * FROM words WHERE term LIKE ?
                 """
         with sqlite3.connect(self.__db_name) as conn:
             c = conn.cursor()
-            c.execute(query)
+            c.execute(query, (f"{term}%",))
 
-            word_data = c.fetchone()
+            word_data = c.fetchall()
 
-        return self.validate_ouput(word=word_data)
+        return self.validate_ouput(word_list=word_data)
 
     def get_all_words(self) -> list[Word]:
         query = """
