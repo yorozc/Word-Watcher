@@ -25,7 +25,9 @@ class DBManager:
             """
             ) 
     
-    def add_word(self, word: Word) -> None:
+    def add_word(self, word_dict: dict) -> None:
+        word = Word(word_dict["term"], word_dict["definition"], word_dict["context_sentence"], word_dict["source_type"], word_dict["source_title"], word_dict["source_location"])
+
         query = """
                 INSERT INTO words (term, definition, context_sentence, source_type, source_title, source_location) VALUES (?, ?, ?, ?, ?, ?)
                 """

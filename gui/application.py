@@ -48,8 +48,9 @@ class Application(tk.Tk):
         self.add_form.grid(row=0, column=2, rowspan=2, sticky='nw', padx=10,pady=10)
 
     # receive from add_forms's callback (on_submit)
-    def receive_input(self):
-        pass
+    def receive_input(self, vals: dict):
+        self.db_m.add_word(vals)
+        self.display.render_words(words=self.db_m.sort_by_date())
 
     # DISPLAY methods
 

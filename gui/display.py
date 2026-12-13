@@ -39,4 +39,5 @@ class Display(ttk.Frame):
                 self.words_table.insert(parent='', index=tk.END, values=(word.term, word.definition, word.context_sentence, word.source_type, word.source_title)) 
 
         elif word != None:
+            # inserting singular value
             self.words_table.insert(parent='', index=tk.END, values=(word.term, word.definition, word.context_sentence, word.source_type, word.source_title)) 
