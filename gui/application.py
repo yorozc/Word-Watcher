@@ -1,4 +1,5 @@
 import tkinter as tk 
+from tkinter import messagebox
 from gui.display import Display
 from gui.search_bar import SearchBar
 from gui.filter import Filter
@@ -52,8 +53,11 @@ class Application(tk.Tk):
     # receive from add_forms's callback (on_submit)
     def receive_input(self, vals: dict):
         # TODO: add pop up menu showcasing error if any entry is missing
-        self.db_m.add_word(vals)
-        self.display.render_words(words=self.db_m.sort_by_date())
+        try:
+            self.db_m.add_word(vals)
+            self.display.render_words(words=self.db_m.sort_by_date())
+        except Exception as e:
+            messagebox.showerror(title='Add Error', detail=f'{e}')
 
     # receive returned word from on_search callback
     # TODO: check if word exists in db or not via exception and message box
@@ -66,7 +70,7 @@ class Application(tk.Tk):
                 return
             else:
                 # display word does not exist here
-                pass
+                messagebox.showerror(title='Search Error Message', detail='Word not found')
 
         self.display.render_words(words=self.db_m.sort_by_date())
 
