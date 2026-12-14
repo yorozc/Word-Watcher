@@ -9,7 +9,6 @@ A vocabulary repository of words built to help you capture, organize, and review
 * **Local SQLite Storage:** All entries are persisted locally in a SQLite database (`wordRepo.db`) with zero external setup required.
 
 ## Installation
----
 1. Make sure you have **Python 3.14** or higher installed (with `tkinter` enabled).
 2. Clone the repository and navigate into the project directory:
 ```bash
