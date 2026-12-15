@@ -52,7 +52,6 @@ class Application(tk.Tk):
 
     # receive from add_forms's callback (on_submit)
     def receive_input(self, vals: dict):
-        # TODO: add pop up menu showcasing error if any entry is missing
         try:
             self.db_m.add_word(vals)
             self.display.render_words(words=self.db_m.sort_by_date())
@@ -60,7 +59,6 @@ class Application(tk.Tk):
             messagebox.showerror(title='Add Error', detail=f'{e}')
 
     # receive returned word from on_search callback
-    # TODO: check if word exists in db or not via exception and message box
     def handle_search(self, keyword: str | None):
         keyword = keyword.strip()
         if isinstance(keyword, str) and keyword != "":

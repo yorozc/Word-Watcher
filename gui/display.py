@@ -2,10 +2,6 @@ from tkinter import ttk
 import tkinter as tk
 from classes.word import Word
 
-# display is parent frame
-# word-card is inner layer plastered on parent frame
-# word-card contains child widgets to display information in word-card
-
 class Display(ttk.Frame):
     def __init__(self, parent, on_delete, on_edit):
         super().__init__(parent)
