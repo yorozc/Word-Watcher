@@ -75,4 +75,10 @@ class Form(tk.Frame):
 
         self.on_submit({"term": term, "definition": definition, "context_sentence": og_sentence, "source_type": source_type, "source_title": source_title ,"source_location": source_loc})
 
+        self.term_entry.delete(0, tk.END)
+        self.definition_entry.delete(0, tk.END)
+        self.context_sentence_entry.delete(0, tk.END)
+        self.source_title_entry.delete(0, tk.END)
+        self.source_location_entry.delete(0, tk.END)
+
     
