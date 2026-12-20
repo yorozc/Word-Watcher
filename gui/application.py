@@ -93,8 +93,8 @@ class Application(tk.Tk):
             case _:
                 raise Exception("Invalid option")
 
-    def handle_delete(self, term: str):
-        self.db_m.del_word_name(term)
+    def handle_delete(self, word: Word ):
+        self.db_m.del_word_name(word=word)
         self.display.render_words(self.db_m.sort_by_date())
 
     def handle_edit(self, word: Word):

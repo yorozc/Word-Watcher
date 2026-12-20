@@ -39,23 +39,23 @@ class DBManager:
 
     def del_word_id(self, id: int):
         query = f"""
-                DELETE FROM words WHERE id={id};
+                DELETE FROM words WHERE id=?;
                 """
 
         with sqlite3.connect(self.__db_name) as conn:
             c = conn.cursor()
-            c.execute(query)
+            c.execute(query, (id,))
 
 
     # TODO: make a search -> confirm -> delete pipeline and delete via id when user confirms in GUI (only word name now for tui testing)
-    def del_word_name(self, term: str):
+    def del_word_name(self, word: Word):
         query = f"""
-                DELETE FROM words WHERE term == '{term.lower()}';
+                DELETE FROM words WHERE term == ?;
                 """
 
         with sqlite3.connect(self.__db_name) as conn:
             c = conn.cursor()
-            c.execute(query)
+            c.execute(query, (word.term,))
 
     def edit_word(self, old_word: Word, updated_word: Word) -> None:
         query = """

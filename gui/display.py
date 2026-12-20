@@ -76,11 +76,10 @@ class Display(ttk.Frame):
         selected = self.words_table.selection()
         if not selected:
             return
-
-        values = self.words_table.item(selected[0], "values")
-        if values:
-            term = values[0]
-            self.on_delete(term)
+        
+        word_obj = self._words_by_iid.get(selected[0])
+        if word_obj:
+            self.on_delete(word_obj)
 
     def edit_word(self):
         self.close_cell_viewer()
